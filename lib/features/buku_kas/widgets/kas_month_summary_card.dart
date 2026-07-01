@@ -21,7 +21,7 @@ class KasMonthSummaryCard extends StatelessWidget {
             style: TextStyle(
               color: AppColors.ink,
               fontSize: 20,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w900,
             ),
           ),
           const SizedBox(height: 20),
@@ -58,8 +58,8 @@ class KasMonthSummaryCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.circular(12),
+        gradient: AppColors.cashGradient,
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,8 +73,8 @@ class KasMonthSummaryCard extends StatelessWidget {
             CurrencyHelper.rupiah(summary.saldo),
             style: const TextStyle(
               color: AppColors.onPrimary,
-              fontSize: 26,
-              fontWeight: FontWeight.w500,
+              fontSize: 30,
+              fontWeight: FontWeight.w900,
             ),
           ),
         ],
@@ -120,7 +120,7 @@ class _SummaryItem extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.ink,
               fontSize: 15,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w900,
             ),
           ),
         ],

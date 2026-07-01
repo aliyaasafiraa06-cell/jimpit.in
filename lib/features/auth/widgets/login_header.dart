@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 
 class LoginHeader extends StatelessWidget {
   const LoginHeader({super.key});
@@ -10,35 +11,35 @@ class LoginHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        const AppLogo(height: 118),
+        const SizedBox(height: 14),
         Container(
-          width: 78,
-          height: 78,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: AppColors.primarySoft,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.hairline),
+            color: AppColors.primaryLight,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: AppColors.border),
           ),
-          child: const Icon(
-            Icons.savings_outlined,
-            size: 42,
-            color: AppColors.primary,
-          ),
-        ),
-        const SizedBox(height: 18),
-        const Text(
-          AppConstants.appName,
-          style: TextStyle(
-            fontSize: 38,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.8,
-            color: AppColors.ink,
+          child: const Text(
+            AppConstants.appTagline,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.primaryDark,
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         const Text(
           AppConstants.appDescription,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 14, color: AppColors.body, height: 1.4),
+          style: TextStyle(
+            fontSize: 14,
+            color: AppColors.textSecondary,
+            height: 1.45,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ],
     );

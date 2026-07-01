@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -117,8 +118,8 @@ class _TransaksiFormViewState extends State<TransaksiFormView> {
       animation: widget.controller,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: AppColors.canvas,
-          appBar: AppBar(title: const Text('Tambah Transaksi')),
+          backgroundColor: AppColors.background,
+          appBar: AppBar(title: BrandedAppBarTitle(title: 'Tambah Transaksi')),
           body: ListView(
             padding: const EdgeInsets.all(24),
             children: [

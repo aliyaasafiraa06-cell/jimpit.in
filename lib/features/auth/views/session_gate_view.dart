@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../dashboard/views/dashboard_view.dart';
 import '../controllers/auth_controller.dart';
 import 'login_view.dart';
@@ -31,16 +32,22 @@ class _SessionGateViewState extends State<SessionGateView> {
 
   Widget _buildLoading() {
     return const Scaffold(
-      backgroundColor: AppColors.canvas,
+      backgroundColor: AppColors.background,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            AppLogo(height: 98),
+            SizedBox(height: 24),
             CircularProgressIndicator(),
             SizedBox(height: 16),
             Text(
               'Memeriksa sesi login...',
-              style: TextStyle(color: AppColors.body, fontSize: 14),
+              style: TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),
@@ -50,14 +57,21 @@ class _SessionGateViewState extends State<SessionGateView> {
 
   Widget _buildError() {
     return const Scaffold(
-      backgroundColor: AppColors.canvas,
+      backgroundColor: AppColors.background,
       body: Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text(
-            'Sesi tidak valid. Silakan login ulang.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.danger, fontSize: 14),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppLogo(height: 92),
+              SizedBox(height: 18),
+              Text(
+                'Sesi tidak valid. Silakan login ulang.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.red, fontSize: 14),
+              ),
+            ],
           ),
         ),
       ),

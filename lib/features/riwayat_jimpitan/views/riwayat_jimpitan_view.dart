@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_card.dart';
 import '../controllers/riwayat_jimpitan_controller.dart';
 import '../widgets/jimpitan_history_summary_card.dart';
@@ -177,9 +178,9 @@ class _RiwayatJimpitanViewState extends State<RiwayatJimpitanView> {
       animation: _controller,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: AppColors.canvas,
+          backgroundColor: AppColors.background,
           appBar: AppBar(
-            title: const Text('Riwayat Jimpitan'),
+            title: BrandedAppBarTitle(title: _isWarga ? 'Riwayat Saya' : 'Riwayat Jimpitan'),
             actions: [
               IconButton(
                 onPressed: _controller.refresh,

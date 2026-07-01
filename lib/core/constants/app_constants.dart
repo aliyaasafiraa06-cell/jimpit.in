@@ -1,10 +1,15 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Jimpit.in';
+  static const String appName = 'jimpit.in';
   static const String appDescription =
-      'Digitalisasi pencatatan jimpitan dan kas warga.';
-  static const String appTagline = 'Jimpit.in untuk Kas RT/RW';
+      'Pencatatan jimpitan, data warga, dan buku kas RT/RW.';
+  static const String appTagline = 'Digitalisasi Kas RT/RW';
+
+  static const String logoFullAsset = 'assets/images/jimpit_logo_full.png';
+  static const String logoMarkAsset = 'assets/images/jimpit_logo_mark.png';
+  static const String launcherIconAsset =
+      'assets/images/jimpit_launcher_icon.png';
 
   static const String internalEmailDomain = 'jimpitan.local';
 

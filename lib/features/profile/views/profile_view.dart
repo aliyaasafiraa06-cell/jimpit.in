@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/helpers/role_access_helper.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_card.dart';
 import '../controllers/profile_controller.dart';
 
@@ -55,18 +56,10 @@ class _ProfileViewState extends State<ProfileView> {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        const Text(
-          'Profil Akun',
-          style: TextStyle(
-            color: AppColors.ink,
-            fontSize: 28,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Informasi akun yang sedang login di aplikasi Jimpit.in.',
-          style: TextStyle(color: AppColors.body, fontSize: 14),
+        const AppPageHeader(
+          title: 'Profil Akun',
+          subtitle: 'Informasi akun yang sedang login di aplikasi jimpit.in.',
+          icon: Icons.person_rounded,
         ),
         const SizedBox(height: 24),
         AppCard(
@@ -103,10 +96,7 @@ class _ProfileViewState extends State<ProfileView> {
                 const SizedBox(height: 14),
                 _InfoRow(label: 'Nama Warga', value: warga.nama),
                 _InfoRow(label: 'Kode Warga', value: warga.kodeWarga),
-                _InfoRow(
-                  label: 'Nomor Rumah',
-                  value: warga.nomorRumah ?? '-',
-                ),
+                _InfoRow(label: 'Nomor Rumah', value: warga.nomorRumah ?? '-'),
                 _InfoRow(
                   label: 'RT/RW',
                   value: '${warga.rt ?? '-'} / ${warga.rw ?? '-'}',
@@ -125,8 +115,8 @@ class _ProfileViewState extends State<ProfileView> {
       animation: _controller,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: AppColors.canvas,
-          appBar: AppBar(title: const Text('Profil')),
+          backgroundColor: AppColors.background,
+          appBar: AppBar(title: const BrandedAppBarTitle(title: 'Profil')),
           body: _buildContent(),
         );
       },

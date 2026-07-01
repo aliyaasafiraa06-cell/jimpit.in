@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_card.dart';
 import '../models/warga_model.dart';
 import '../services/qr_service.dart';
@@ -16,8 +17,8 @@ class WargaQrView extends StatelessWidget {
     final qrData = QrService.generateWargaQrData(warga.kodeWarga);
 
     return Scaffold(
-      backgroundColor: AppColors.canvas,
-      appBar: AppBar(title: const Text('QR Code Warga')),
+      backgroundColor: AppColors.background,
+      appBar: AppBar(title: const BrandedAppBarTitle(title: 'QR Saya')),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
@@ -52,7 +53,7 @@ class WargaQrView extends StatelessWidget {
                     data: qrData,
                     version: QrVersions.auto,
                     size: 240,
-                    backgroundColor: AppColors.canvas,
+                    backgroundColor: AppColors.surface,
                     foregroundColor: AppColors.ink,
                     errorCorrectionLevel: QrErrorCorrectLevel.M,
                   ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/app_logo.dart';
 
 class ConnectionTestView extends StatefulWidget {
   const ConnectionTestView({super.key});
@@ -56,8 +57,8 @@ class _ConnectionTestViewState extends State<ConnectionTestView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.canvas,
-      appBar: AppBar(title: const Text('Tes Koneksi Supabase')),
+      backgroundColor: AppColors.background,
+      appBar: AppBar(title: const BrandedAppBarTitle(title: 'Tes Koneksi')),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Center(
@@ -79,27 +80,12 @@ class _ConnectionTestViewState extends State<ConnectionTestView> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 70,
-                  height: 70,
-                  decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: const Icon(
-                    Icons.cloud_done_outlined,
-                    size: 38,
-                    color: AppColors.primary,
-                  ),
-                ),
+                const AppLogo(height: 92),
                 const SizedBox(height: 16),
-                const Text(
-                  AppConstants.appName,
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.ink,
-                  ),
+                const Icon(
+                  Icons.cloud_done_outlined,
+                  size: 34,
+                  color: AppColors.primary,
                 ),
                 const SizedBox(height: 8),
                 const Text(
@@ -114,10 +100,7 @@ class _ConnectionTestViewState extends State<ConnectionTestView> {
                   Text(
                     _message,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.body,
-                    ),
+                    style: const TextStyle(fontSize: 14, color: AppColors.body),
                   ),
                 const SizedBox(height: 24),
                 SizedBox(

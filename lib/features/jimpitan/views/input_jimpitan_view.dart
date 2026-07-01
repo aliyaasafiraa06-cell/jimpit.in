@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -100,9 +101,9 @@ class _InputJimpitanViewState extends State<InputJimpitanView> {
         ? 'Sesi jimpitan hari ini berhasil ditutup.'
         : _controller.summaryErrorMessage ?? 'Gagal menutup sesi.';
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Widget _buildForm() {
@@ -233,23 +234,17 @@ class _InputJimpitanViewState extends State<InputJimpitanView> {
       animation: _controller,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: AppColors.canvas,
-          appBar: AppBar(title: const Text('Input Jimpitan')),
+          backgroundColor: AppColors.background,
+          appBar: AppBar(
+            title: const BrandedAppBarTitle(title: 'Input Jimpitan'),
+          ),
           body: ListView(
             padding: const EdgeInsets.all(24),
             children: [
-              const Text(
-                'Jimpitan Harian',
-                style: TextStyle(
-                  color: AppColors.ink,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Catat, pantau, dan tutup sesi jimpitan harian.',
-                style: TextStyle(color: AppColors.body, fontSize: 14),
+              const AppPageHeader(
+                title: 'Jimpitan Harian',
+                subtitle: 'Catat, pantau, dan tutup sesi jimpitan harian.',
+                icon: Icons.qr_code_scanner_rounded,
               ),
               const SizedBox(height: 24),
               _buildSummarySection(),

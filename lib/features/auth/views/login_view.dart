@@ -59,14 +59,15 @@ class _LoginViewState extends State<LoginView> {
                 'Masuk ke Akun',
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.ink,
-                ),
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.textPrimary,
+                  letterSpacing: -0.3,
+                )
               ),
               const SizedBox(height: 8),
               const Text(
                 'Pilih jenis akun, lalu masukkan username dan kata sandi.',
-                style: TextStyle(fontSize: 14, color: AppColors.body),
+                style: TextStyle(fontSize: 14, color: AppColors.textSecondary, fontWeight: FontWeight.w600, height: 1.4),
               ),
               const SizedBox(height: 24),
               RoleSelector(
@@ -107,7 +108,8 @@ class _LoginViewState extends State<LoginView> {
               ],
               const SizedBox(height: 24),
               AppButton(
-                label: 'Masuk',
+                label: 'Masuk ke Aplikasi',
+                icon: Icons.login_rounded,
                 isLoading: _controller.isLoading,
                 onPressed: _handleLogin,
               ),
@@ -121,10 +123,10 @@ class _LoginViewState extends State<LoginView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.canvas,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 430),

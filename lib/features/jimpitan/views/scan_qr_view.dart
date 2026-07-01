@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_card.dart';
 import '../controllers/jimpitan_controller.dart';
 import '../widgets/jimpitan_status_card.dart';
@@ -209,9 +210,9 @@ class _ScanQrViewState extends State<ScanQrView> {
       animation: _controller,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: AppColors.canvas,
+          backgroundColor: AppColors.background,
           appBar: AppBar(
-            title: const Text('Scan QR Jimpitan'),
+            title: const BrandedAppBarTitle(title: 'Scan QR Jimpitan'),
             actions: [
               IconButton(
                 onPressed: () => _scannerController.toggleTorch(),

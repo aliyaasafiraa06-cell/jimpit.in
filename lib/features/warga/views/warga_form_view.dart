@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../controllers/warga_controller.dart';
@@ -135,7 +136,7 @@ class _WargaFormViewState extends State<WargaFormView> {
       animation: widget.controller,
       builder: (context, _) {
         return Scaffold(
-          appBar: AppBar(title: Text(title)),
+          appBar: AppBar(title: BrandedAppBarTitle(title: title)),
           body: ListView(
             padding: const EdgeInsets.all(24),
             children: [

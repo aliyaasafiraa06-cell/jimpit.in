@@ -125,10 +125,10 @@ class JimpitanDailySummaryCard extends StatelessWidget {
           child: ElevatedButton(
             onPressed: isLoading ? null : onCloseSession,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.onPrimary,
+              backgroundColor: AppColors.redSoft,
+              foregroundColor: AppColors.red,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(17),
               ),
             ),
             child: isLoading
@@ -137,7 +137,7 @@ class JimpitanDailySummaryCard extends StatelessWidget {
                     height: 22,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: AppColors.onPrimary,
+                      color: AppColors.red,
                     ),
                   )
                 : const Text('Akhiri Jimpitan Hari Ini'),
@@ -169,7 +169,7 @@ class _SummaryItem extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.canvas,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(17),
         border: Border.all(color: AppColors.hairline),
       ),
       child: Column(

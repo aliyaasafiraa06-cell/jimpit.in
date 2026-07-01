@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_card.dart';
 import '../controllers/kas_controller.dart';
 import '../widgets/kas_month_summary_card.dart';
@@ -52,23 +53,10 @@ class _BukuKasViewState extends State<BukuKasView> {
   }
 
   Widget _buildHeader() {
-    return const Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Buku Kas',
-          style: TextStyle(
-            color: AppColors.ink,
-            fontSize: 28,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        SizedBox(height: 8),
-        Text(
-          'Pantau pemasukan dan pengeluaran kas lingkungan.',
-          style: TextStyle(color: AppColors.body, fontSize: 14),
-        ),
-      ],
+    return const AppPageHeader(
+      title: 'Buku Kas',
+      subtitle: 'Pantau pemasukan, pengeluaran, dan saldo kas lingkungan.',
+      icon: Icons.receipt_long_rounded,
     );
   }
 
@@ -190,9 +178,9 @@ class _BukuKasViewState extends State<BukuKasView> {
       animation: _controller,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: AppColors.canvas,
+          backgroundColor: AppColors.background,
           appBar: AppBar(
-            title: const Text('Buku Kas'),
+            title: const BrandedAppBarTitle(title: 'Buku Kas'),
             actions: [
               IconButton(
                 onPressed: _controller.refresh,

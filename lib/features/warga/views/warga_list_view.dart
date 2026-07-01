@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/helpers/role_access_helper.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../controllers/warga_controller.dart';
 import '../models/warga_model.dart';
 import '../widgets/warga_list_tile.dart';
@@ -213,9 +214,9 @@ class _WargaListViewState extends State<WargaListView> {
       animation: _controller,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: AppColors.canvas,
+          backgroundColor: AppColors.background,
           appBar: AppBar(
-            title: Text(_isWarga ? 'Data Saya' : 'Data Warga'),
+            title: BrandedAppBarTitle(title: _isWarga ? 'QR Saya' : 'Data Warga'),
             actions: [
               IconButton(
                 onPressed: _loadInitialData,
